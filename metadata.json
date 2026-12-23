@@ -1,0 +1,6 @@
+{
+  "name": "RoShamBo",
+  "description": "Animated Rock, Paper, Scissors arena with strict input validation, live spelling feedback, kinetic countdown reveals, match formats, and persistent round history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

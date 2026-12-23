@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F5F4F0;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EFECE5;
+  --color-line: #E2DFD7;
+  --color-line-strong: #CBC6BA;
+  --color-ink: #18181B;
+  --color-ink-muted: #5C5850;
+  --color-cobalt: #1D4ED8;
+  --color-cobalt-dark: #1E40AF;
+  --color-rock: #334155;
+  --color-paper: #D97706;
+  --color-scissors: #DC2626;
+  --color-win: #047857;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    background-image: radial-gradient(rgba(24, 24, 27, 0.055) 1px, transparent 1px);
+    background-size: 24px 24px;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile blend for risograph artwork on warm linen or white cards */
+.rps-print {
+  mix-blend-mode: multiply;
+}
+
+/* Kinetic countdown fist/hand pump */
+@keyframes rps-pump-left {
+  0% { transform: translateY(0) rotate(-6deg); }
+  40% { transform: translateY(-28px) rotate(-14deg); }
+  75% { transform: translateY(8px) rotate(4deg); }
+  100% { transform: translateY(0) rotate(-6deg); }
+}
+
+@keyframes rps-pump-right {
+  0% { transform: translateY(0) scaleX(-1) rotate(-6deg); }
+  40% { transform: translateY(-28px) scaleX(-1) rotate(-14deg); }
+  75% { transform: translateY(8px) scaleX(-1) rotate(4deg); }
+  100% { transform: translateY(0) scaleX(-1) rotate(-6deg); }
+}
+
+/* Reveal spring snap */
+@keyframes rps-reveal-left {
+  0% { transform: scale(0.76) translateX(-18px) rotate(-10deg); opacity: 0.4; }
+  55% { transform: scale(1.1) translateX(8px) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) translateX(0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes rps-reveal-right {
+  0% { transform: scale(0.76) scaleX(-1) translateX(-18px) rotate(-10deg); opacity: 0.4; }
+  55% { transform: scale(1.1) scaleX(-1) translateX(8px) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) scaleX(-1) translateX(0) rotate(0deg); opacity: 1; }
+}
+
+/* Winner triumph float & pulse ring */
+@keyframes rps-winner-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.045) translateY(-4px); }
+  100% { transform: scale(1.02) translateY(-2px); }
+}
+
+@keyframes rps-ring-burst {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+/* Loser recoil */
+@keyframes rps-loser-recoil {
+  0% { transform: translateX(0); opacity: 1; }
+  35% { transform: translateX(-8px) rotate(-2deg); opacity: 0.85; }
+  100% { transform: translateX(0) scale(0.96); opacity: 0.72; }
+}
+
+/* Tie bump */
+@keyframes rps-tie-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.03) translateX(6px); }
+  70% { transform: scale(0.99) translateX(-3px); }
+  100% { transform: scale(1); }
+}
+
+/* Invalid input tactile head-shake */
+@keyframes rps-shake-invalid {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-7px); }
+  36% { transform: translateX(6px); }
+  54% { transform: translateX(-4px); }
+  72% { transform: translateX(3px); }
+}
+
+/* Countdown beat numeral pop */
+@keyframes rps-beat-pop {
+  0% { transform: scale(0.65); opacity: 0; }
+  40% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Confetti / burst particles */
+@keyframes rps-particle {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.25) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* Banner slide up */
+@keyframes rps-banner-in {
+  0% { transform: translateY(8px) scale(0.98); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.animate-rps-pump-left {
+  animation: rps-pump-left 0.36s cubic-bezier(0.36, 0, 0.2, 1) infinite;
+}
+
+.animate-rps-pump-right {
+  animation: rps-pump-right 0.36s cubic-bezier(0.36, 0, 0.2, 1) infinite;
+}
+
+.animate-rps-reveal-left {
+  animation: rps-reveal-left 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rps-reveal-right {
+  animation: rps-reveal-right 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rps-winner {
+  animation: rps-winner-pop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rps-ring {
+  animation: rps-ring-burst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-rps-loser {
+  animation: rps-loser-recoil 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rps-tie {
+  animation: rps-tie-bump 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rps-invalid {
+  animation: rps-shake-invalid 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-rps-beat {
+  animation: rps-beat-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rps-particle {
+  animation: rps-particle 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-rps-banner {
+  animation: rps-banner-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rps-pump-left,
+  .animate-rps-pump-right,
+  .animate-rps-reveal-left,
+  .animate-rps-reveal-right,
+  .animate-rps-winner,
+  .animate-rps-ring,
+  .animate-rps-loser,
+  .animate-rps-tie,
+  .animate-rps-invalid,
+  .animate-rps-beat,
+  .animate-rps-particle,
+  .animate-rps-banner {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
